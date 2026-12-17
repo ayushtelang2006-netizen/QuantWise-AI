@@ -1,0 +1,120 @@
+[
+  {
+    "query": "Is Portfolio A classified as high risk?",
+    "seconds": 0.082046,
+    "answer": "YES",
+    "why": "R1 derives HighRisk(PortfolioA) from HighVolatility(PortfolioA).",
+    "sub": "R1   {x \u21a6 PortfolioA}",
+    "proof": {
+      "Forward chaining": "HighVolatility(PortfolioA)\n  \u2193 R1\nHighRisk(PortfolioA)",
+      "Backward chaining": "HighRisk(PortfolioA)\n  \u2193 R1 requires\n  \u2514 HighVolatility(PortfolioA) \u2713",
+      "Proof by contradiction": "Assume \u00acHighRisk(PortfolioA)\nR1   \u00acHighVolatility(PortfolioA) \u2228 HighRisk(PortfolioA)\n\u21d2 \u00acHighVolatility(PortfolioA)\nResolve with HighVolatility(PortfolioA) \u21d2 \u25a1  Contradiction"
+    },
+    "source": "portfolio.json"
+  },
+  {
+    "query": "Is Portfolio B classified as diversified?",
+    "seconds": 0.016075,
+    "answer": "YES",
+    "why": "R2 derives Diversified(PortfolioB) from MultipleAssetClasses(PortfolioB) and LowCorrelation(PortfolioB).",
+    "sub": "R2   {x \u21a6 PortfolioB}",
+    "proof": {
+      "Forward chaining": "MultipleAssetClasses(PortfolioB)\nLowCorrelation(PortfolioB)\n  \u2193 R2\nDiversified(PortfolioB)",
+      "Backward chaining": "Diversified(PortfolioB)\n  \u2193 R2 requires\n  \u2514 MultipleAssetClasses(PortfolioB) \u2713\n  \u2514 LowCorrelation(PortfolioB) \u2713",
+      "Proof by contradiction": "Assume \u00acDiversified(PortfolioB)\nR2   \u00acMultipleAssetClasses(PortfolioB) \u2228 \u00acLowCorrelation(PortfolioB) \u2228 Diversified(PortfolioB)\n\u21d2 \u00acMultipleAssetClasses(PortfolioB) \u2228 \u00acLowCorrelation(PortfolioB)\nResolve with MultipleAssetClasses(PortfolioB) \u21d2 \u00acLowCorrelation(PortfolioB)\nResolve with LowCorrelation(PortfolioB) \u21d2 \u25a1  Contradiction"
+    },
+    "source": "portfolio.json"
+  },
+  {
+    "query": "Is Portfolio C classified as high risk?",
+    "seconds": 0.016768,
+    "answer": "NO",
+    "why": "R3 derives \u00acHighRisk(PortfolioC) from LowVolatility(PortfolioC).",
+    "sub": "R3   {x \u21a6 PortfolioC}",
+    "proof": {
+      "Forward chaining": "LowVolatility(PortfolioC)\n  \u2193 R3\n\u00acHighRisk(PortfolioC)",
+      "Backward chaining": "\u00acHighRisk(PortfolioC)\n  \u2193 R3 requires\n  \u2514 LowVolatility(PortfolioC) \u2713",
+      "Proof by contradiction": "Assume HighRisk(PortfolioC)\nR3   \u00acLowVolatility(PortfolioC) \u2228 \u00acHighRisk(PortfolioC)\n\u21d2 \u00acLowVolatility(PortfolioC)\nResolve with LowVolatility(PortfolioC) \u21d2 \u25a1  Contradiction"
+    },
+    "source": "portfolio.json"
+  },
+  {
+    "query": "What is the Sharpe ratio?",
+    "seconds": 0.018177,
+    "answer": "Sharpe ratio",
+    "why": "The historical Sharpe ratio measures average excess return per unit of variability in excess returns. Subtract the risk-free return each period, then divide the mean difference by its standard deviation. With a mean excess return of 8% and standard deviation of 10% over matching periods, the ratio is 0.8.",
+    "hits": [
+      {
+        "source": "portfolio_theory.md",
+        "title": "Sharpe ratio",
+        "part": 1,
+        "score": 0.573,
+        "body": "The historical Sharpe ratio measures average excess return per unit of variability in excess returns. Subtract the risk-free return each period, then divide the mean difference by its standard deviation. With a mean excess return of 8% and standard deviation of 10% over matching periods, the ratio is 0.8."
+      }
+    ]
+  },
+  {
+    "query": "Explain the Sharpe ratio.",
+    "seconds": 0.016486,
+    "answer": "Sharpe ratio",
+    "why": "The historical Sharpe ratio measures average excess return per unit of variability in excess returns. Subtract the risk-free return each period, then divide the mean difference by its standard deviation. With a mean excess return of 8% and standard deviation of 10% over matching periods, the ratio is 0.8.",
+    "hits": [
+      {
+        "source": "portfolio_theory.md",
+        "title": "Sharpe ratio",
+        "part": 1,
+        "score": 0.573,
+        "body": "The historical Sharpe ratio measures average excess return per unit of variability in excess returns. Subtract the risk-free return each period, then divide the mean difference by its standard deviation. With a mean excess return of 8% and standard deviation of 10% over matching periods, the ratio is 0.8."
+      }
+    ]
+  },
+  {
+    "query": "What is backtesting?",
+    "seconds": 0.01759,
+    "answer": "Backtesting",
+    "why": "Backtesting simulates a trading strategy using historical data. Generate each signal with information available at that time, simulate execution with costs, and evaluate on unseen periods. Historical performance cannot guarantee future returns.",
+    "hits": [
+      {
+        "source": "backtesting.md",
+        "title": "Backtesting",
+        "part": 1,
+        "score": 0.338,
+        "body": "Backtesting simulates a trading strategy using historical data. Generate each signal with information available at that time, simulate execution with costs, and evaluate on unseen periods. Historical performance cannot guarantee future returns."
+      }
+    ]
+  },
+  {
+    "query": "Is my portfolio high risk?",
+    "seconds": 0.014032,
+    "answer": "Which portfolio?",
+    "why": "Choose A, B or C from the classroom examples.",
+    "pending": "high risk"
+  },
+  {
+    "query": "Who won the cricket match?",
+    "seconds": 0.016642,
+    "answer": "Outside this exercise",
+    "why": "Ask whether a fictional portfolio is high risk or diversified. I can\u2019t recommend investments."
+  },
+  {
+    "query": "What is portfolio beta?",
+    "seconds": 0.002558,
+    "answer": "UNKNOWN",
+    "why": "I couldn\u2019t find a reliable answer in my local knowledge base."
+  },
+  {
+    "query": "What is VaR?",
+    "seconds": 0.015263,
+    "answer": "Value at risk",
+    "why": "Value at risk (VaR) is a loss quantile for a chosen horizon and confidence level. A one-day 95% VaR of \u20b9500 means the model places about 5% of days beyond \u20b9500 in losses for a continuous distribution. It does not cap losses.",
+    "hits": [
+      {
+        "source": "risk_management.md",
+        "title": "Value at risk",
+        "part": 1,
+        "score": 0.721,
+        "body": "Value at risk (VaR) is a loss quantile for a chosen horizon and confidence level. A one-day 95% VaR of \u20b9500 means the model places about 5% of days beyond \u20b9500 in losses for a continuous distribution. It does not cap losses."
+      }
+    ]
+  }
+]

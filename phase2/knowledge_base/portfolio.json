@@ -1,0 +1,12 @@
+{
+  "facts": {
+    "A": ["HighVolatility"],
+    "B": ["MultipleAssetClasses", "LowCorrelation"],
+    "C": ["LowVolatility"]
+  },
+  "rules": {
+    "R1": [["HighVolatility"], "HighRisk"],
+    "R2": [["MultipleAssetClasses", "LowCorrelation"], "Diversified"],
+    "R3": [["LowVolatility"], "¬HighRisk"]
+  }
+}
