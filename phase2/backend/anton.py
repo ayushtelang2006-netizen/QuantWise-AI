@@ -13,6 +13,8 @@ def ask(question):
         goal = "diversified" if "diversified" in q else "high risk"
         return {"answer":"Which portfolio?", "why":"Choose A, B or C from the classroom examples.", "pending":goal}
     result = classify(question)
+    if result.get("pending"):
+        return result
     if result["answer"] != "Outside this exercise":
         return dict(result, source="portfolio.json")
     if re.search(r"\bportfolio [a-z]\b", q):
@@ -45,7 +47,6 @@ def respond(question, previous):
         question = f"Is portfolio {follow[1]} {last['goal']}?"
     result = ask(question)
     if result.get("source"):
-        result["goal"] = "diversified" if "diversified" in question.lower() else "high risk"
         result["note"] = {
             "YES": "The classroom rule matches the recorded facts.",
             "NO": "There’s evidence for the opposite claim. That’s why I can say no.",

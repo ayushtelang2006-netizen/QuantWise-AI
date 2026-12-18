@@ -18,7 +18,7 @@ Use http://127.0.0.1:8021. Later only the last command is needed. Press Ctrl+C t
 2. Ask "What about C?" and "Why?". Show why no empty clause follows for the positive claim. Expand the separate proof supporting the negative answer.
 3. Ask "Is Portfolio B diversified?" to show two required facts. Compare with "Is Portfolio B high risk?" to demonstrate UNKNOWN.
 4. Ask about the Sharpe ratio, open its source, then ask about portfolio beta. Test an unrelated cricket prompt. Reload and reopen the first chat.
-5. The example uses only three one-level rules. It does not implement the assignment's required student unifier. Proof.jsx displays these specific traces, including the special Portfolio C branch. The example is only a rehearsal.
+5. The example uses 15 one-level rules. It does not implement the assignment's required student unifier. Proof.jsx displays these specific traces, including the special Portfolio C branch. The example is only a rehearsal.
 
 ## Test files
 Run each file using the same Python interpreter. backend/check.py needs a running app. backend/test_imports.py uses temporary PDF, Markdown and TXT fixtures. backend/test_history.py uses port 18419 with a fresh temporary database. backend/evaluation.py records the ten stateless /ask replies to observations.json in your working folder. The chat wrapper adds conversational notes. Timings measure HTTP on localhost, excluding web rendering. See the bundled observations for the sample run.
@@ -46,3 +46,33 @@ Set-Location frontend
 pnpm install --frozen-lockfile
 node node_modules/vite/bin/vite.js build
 ```
+
+## Portfolio rule catalog
+
+Open New Chat and choose **Explore all 15 classroom rules**. These fictional portfolios illustrate AI-assisted classroom rules. A NO requires evidence for the opposite claim. Missing evidence returns UNKNOWN.
+
+| Rule | Question | Required facts | Conclusion |
+|---|---|---|---|
+| R1 | Is Portfolio A high risk? | HighVolatility | HighRisk |
+| R2 | Is Portfolio B diversified? | MultipleAssetClasses AND LowCorrelation | Diversified |
+| R3 | Is Portfolio C high risk? | LowVolatility | ¬HighRisk |
+| R4 | Is Portfolio A concentrated? | SingleStockAbove50Pct | Concentrated |
+| R5 | Is Portfolio A leveraged? | UsesBorrowedCapital AND GrossExposureAboveNAV | Leveraged |
+| R6 | Is Portfolio A exposed to currency risk? | ForeignCurrencyAssets AND NoCurrencyHedge | CurrencyExposure |
+| R7 | Is Portfolio A in drawdown? | BelowPriorPeak | InDrawdown |
+| R8 | Is Portfolio B internationally diversified? | DomesticHoldings AND ForeignHoldings | GeographicSpread |
+| R9 | Is Portfolio B above its benchmark? | PositiveActiveReturn | Outperforming |
+| R10 | Is Portfolio B due for rebalancing? | TargetWeightsSet AND OutsideToleranceBand | RebalanceReview |
+| R11 | Is Portfolio B actively managed? | DiscretionarySelection AND ActiveMandate | ActiveManagement |
+| R12 | Is Portfolio C income focused? | IncomeObjective AND CouponPayments | IncomeFocus |
+| R13 | Is Portfolio C short duration? | DurationBelowTwoYears | ShortDuration |
+| R14 | Is Portfolio C fully invested? | ZeroCashBalance AND AllCapitalAllocated | FullyInvested |
+| R15 | Is Portfolio C below its benchmark? | NegativeActiveReturn | Underperforming |
+
+Run python backend/test_rules.py from phase2 with backend dependencies installed. The offline app applies the rules at query time. The hosted demo matches questions to prepared traces generated from the same knowledge base. Rebuild these after editing the rules. With frontend dependencies installed, run the following from phase2.
+
+    python web/export_site.py
+    cd frontend
+    node node_modules/vite/bin/vite.js build publicdemo --base=./
+
+Publish the contents of publicdemo/dist for the static demo. Keep frontend/dist for the offline app.

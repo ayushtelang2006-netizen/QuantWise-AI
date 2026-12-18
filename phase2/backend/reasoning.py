@@ -62,9 +62,31 @@ def explain(letter, goal):
     }
 
 
+# Each example selects a portfolio and a human-readable goal.
+# R1 and R3 ask the same positive question but support opposite answers.
+QUESTIONS = KB["questions"]
+GOALS = {phrase: RULES[key][1].lstrip("¬") for key, (_, phrase) in QUESTIONS.items()}
+ALIASES = {"highrisk": "high risk", "income oriented": "income focused",
+           "outperforming its benchmark": "above its benchmark",
+           "underperforming its benchmark": "below its benchmark",
+           "geographically diversified": "internationally diversified",
+           "using leverage": "leveraged", "in a drawdown": "in drawdown"}
+
+
+def catalog():
+    return [{"rule": key, "question": f"Is Portfolio {letter} {phrase}?",
+             "premises": RULES[key][0], "result": RULES[key][1]}
+            for key, (letter, phrase) in QUESTIONS.items()]
+
+
 def ask(question):
     q = " ".join(question.lower().strip(" ?.!").replace("-", " ").split())
-    match = re.fullmatch(r"is portfolio ([a-z]) (?:classified as |considered )?(high risk|diversified)", q)
-    if match:
-        return explain(match[1].upper(), "HighRisk" if match[2] == "high risk" else "Diversified")
-    return {"answer": "Outside this exercise", "why": "Ask whether a fictional portfolio is high risk or diversified. I can’t recommend investments."}
+    m = re.fullmatch(r"is (?:(?:my|the) )?portfolio(?: ([a-z]))? (?:classified as |considered )?(.+)", q)
+    if m:
+        letter, phrase = m.groups()
+        phrase = ALIASES.get(phrase, phrase)
+        if phrase in GOALS:
+            if not letter:
+                return {"answer": "Which portfolio?", "why": "Choose A, B or C from the classroom examples.", "pending": phrase}
+            return dict(explain(letter.upper(), GOALS[phrase]), goal=phrase)
+    return {"answer": "Outside this exercise", "why": "Choose a question from the portfolio rules."}

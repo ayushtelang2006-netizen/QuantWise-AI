@@ -144,6 +144,13 @@ function App(){
             <i><Icon name={['chart','history','shield','code'][Number(n)-1]}/></i><div><small>{topic}</small>{q}</div><Icon name="arrow"/>
           </button>)}</div>
           <small className="label">Portfolio proofs</small>
+          <details className="rulebook">
+            <summary>Explore all {stats.rules} classroom rules</summary>
+            <p>Try a question to see its proof. These AI-assisted examples use fictional facts.</p>
+            {stats.catalog?.map(item=><button key={item.rule} className="proof" disabled={busy} onClick={()=>send(item.question)}>
+              <b>{item.rule}</b><span>{item.question}<small>{item.premises.join(' + ')} → {item.result}</small></span><Icon name="arrow"/>
+            </button>)}
+          </details>
           {portfolios.map((q,i)=><button className="proof" disabled={busy} key={q} onClick={()=>send(q)}><b>{'ABC'[i]}</b>{q}<Icon name="arrow"/></button>)}
         </section>:turns.map(t=><Exchange key={t.id} turn={t} typing={prefs.stream&&activeTurn===t.id} finish={()=>reveal(null)}/>)}
       </div></div>

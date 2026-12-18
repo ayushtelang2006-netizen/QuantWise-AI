@@ -8,7 +8,7 @@ from pydantic import BaseModel, Field
 
 import history
 from anton import ask, respond, index
-from reasoning import RULES
+from reasoning import RULES, catalog
 from time import perf_counter
 
 
@@ -16,7 +16,7 @@ app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 
 @app.get("/stats")
 def stats():
-    return {"docs": len({row[0] for row in index.rows}), "chunks": len(index.rows), "rules": len(RULES)}
+    return {"docs": len({row[0] for row in index.rows}), "chunks": len(index.rows), "rules": len(RULES), "catalog": catalog()}
 
 
 

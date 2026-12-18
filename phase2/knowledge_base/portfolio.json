@@ -1,12 +1,196 @@
 {
   "facts": {
-    "A": ["HighVolatility"],
-    "B": ["MultipleAssetClasses", "LowCorrelation"],
-    "C": ["LowVolatility"]
+    "A": [
+      "HighVolatility",
+      "SingleStockAbove50Pct",
+      "UsesBorrowedCapital",
+      "GrossExposureAboveNAV",
+      "ForeignCurrencyAssets",
+      "NoCurrencyHedge",
+      "BelowPriorPeak"
+    ],
+    "B": [
+      "MultipleAssetClasses",
+      "LowCorrelation",
+      "DomesticHoldings",
+      "ForeignHoldings",
+      "PositiveActiveReturn",
+      "TargetWeightsSet",
+      "OutsideToleranceBand",
+      "DiscretionarySelection",
+      "ActiveMandate"
+    ],
+    "C": [
+      "LowVolatility",
+      "IncomeObjective",
+      "CouponPayments",
+      "DurationBelowTwoYears",
+      "ZeroCashBalance",
+      "AllCapitalAllocated",
+      "NegativeActiveReturn"
+    ]
   },
   "rules": {
-    "R1": [["HighVolatility"], "HighRisk"],
-    "R2": [["MultipleAssetClasses", "LowCorrelation"], "Diversified"],
-    "R3": [["LowVolatility"], "¬HighRisk"]
-  }
+    "R1": [
+      [
+        "HighVolatility"
+      ],
+      "HighRisk"
+    ],
+    "R2": [
+      [
+        "MultipleAssetClasses",
+        "LowCorrelation"
+      ],
+      "Diversified"
+    ],
+    "R3": [
+      [
+        "LowVolatility"
+      ],
+      "¬HighRisk"
+    ],
+    "R4": [
+      [
+        "SingleStockAbove50Pct"
+      ],
+      "Concentrated"
+    ],
+    "R5": [
+      [
+        "UsesBorrowedCapital",
+        "GrossExposureAboveNAV"
+      ],
+      "Leveraged"
+    ],
+    "R6": [
+      [
+        "ForeignCurrencyAssets",
+        "NoCurrencyHedge"
+      ],
+      "CurrencyExposure"
+    ],
+    "R7": [
+      [
+        "BelowPriorPeak"
+      ],
+      "InDrawdown"
+    ],
+    "R8": [
+      [
+        "DomesticHoldings",
+        "ForeignHoldings"
+      ],
+      "GeographicSpread"
+    ],
+    "R9": [
+      [
+        "PositiveActiveReturn"
+      ],
+      "Outperforming"
+    ],
+    "R10": [
+      [
+        "TargetWeightsSet",
+        "OutsideToleranceBand"
+      ],
+      "RebalanceReview"
+    ],
+    "R11": [
+      [
+        "DiscretionarySelection",
+        "ActiveMandate"
+      ],
+      "ActiveManagement"
+    ],
+    "R12": [
+      [
+        "IncomeObjective",
+        "CouponPayments"
+      ],
+      "IncomeFocus"
+    ],
+    "R13": [
+      [
+        "DurationBelowTwoYears"
+      ],
+      "ShortDuration"
+    ],
+    "R14": [
+      [
+        "ZeroCashBalance",
+        "AllCapitalAllocated"
+      ],
+      "FullyInvested"
+    ],
+    "R15": [
+      [
+        "NegativeActiveReturn"
+      ],
+      "Underperforming"
+    ]
+  },
+  "questions": {
+    "R1": [
+      "A",
+      "high risk"
+    ],
+    "R2": [
+      "B",
+      "diversified"
+    ],
+    "R3": [
+      "C",
+      "high risk"
+    ],
+    "R4": [
+      "A",
+      "concentrated"
+    ],
+    "R5": [
+      "A",
+      "leveraged"
+    ],
+    "R6": [
+      "A",
+      "exposed to currency risk"
+    ],
+    "R7": [
+      "A",
+      "in drawdown"
+    ],
+    "R8": [
+      "B",
+      "internationally diversified"
+    ],
+    "R9": [
+      "B",
+      "above its benchmark"
+    ],
+    "R10": [
+      "B",
+      "due for rebalancing"
+    ],
+    "R11": [
+      "B",
+      "actively managed"
+    ],
+    "R12": [
+      "C",
+      "income focused"
+    ],
+    "R13": [
+      "C",
+      "short duration"
+    ],
+    "R14": [
+      "C",
+      "fully invested"
+    ],
+    "R15": [
+      "C",
+      "below its benchmark"
+    ]
+  },
+  "notice": "AI-assisted rehearsal examples for fictional portfolios. Flags are assumed, not live financial data or universal investment criteria."
 }

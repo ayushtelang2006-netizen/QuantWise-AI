@@ -32,11 +32,11 @@ export default function Proof({r}) {
       {no&&<p>R1 cannot fire without {missing}. The positive goal is absent.</p>}
     </details>
     <details><summary>Backward chaining</summary>
-      {no&&<><Step items={[positive+'?']} label={'R1 '+r.sub.slice(2)}/><Row items={[missing+' · missing']}/><p>Positive branch fails. Check the opposite claim separately.</p></>}
+      {no&&<><Step items={[positive+'?']} label={'R1 '+r.sub.replace(/^R[0-9]+/, '')}/><Row items={[missing+' · missing']}/><p>Positive branch fails. Check the opposite claim separately.</p></>}
       <Step items={[root+'?']} label={r.sub}/><Row items={facts.map(f=>f+' ✓')}/>
     </details>
     <details><summary>Proof by contradiction</summary>
-      {no&&<><Step items={['R1  ¬'+missing+' ∨ '+positive,'Assume ¬'+positive]} label={'R1 '+r.sub.slice(2)}/>
+      {no&&<><Step items={['R1  ¬'+missing+' ∨ '+positive,'Assume ¬'+positive]} label={'R1 '+r.sub.replace(/^R[0-9]+/, '')}/>
       <Row items={['¬'+missing]}/><p>No matching positive fact. The negated query is consistent with the facts, so the positive claim cannot reach □.</p>
       <details><summary>Separate proof of the negative answer</summary><Resolution trace={trace['Proof by contradiction']}/></details></>}
       {!no&&<Resolution trace={trace['Proof by contradiction']}/>}

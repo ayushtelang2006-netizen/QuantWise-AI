@@ -1,3 +1,7 @@
+.rulebook .proof span{overflow-wrap:anywhere;min-width:0}
+.rulebook .proof b{width:37px}
+.rulebook .proof small{margin:3px 0 0}
+.rulebook p{margin:10px 0 0;font-size:13px}
 :root{--paper:#fff;--card:#fff;--fill:#f1f5fb;--edge:#bccae0;--accent:#2356cf;--body:#34465e;--rail:#101f37;color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark;--ink:#f1f5fc;--paper:#121c2b;--rail:#0a1322;--card:#192638;--fill:#213249;--line:#32435b;--edge:#465d7b;--blue:#9cbfff;--accent:#305fd8;--body:#d1dced;--muted:#acbbd2;--pale:#213757}
 body{background:var(--paper)}
